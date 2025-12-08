@@ -1,23 +1,27 @@
 <?php
-# seting koneksi database #
+# setting koneksi database lokal #
 $servername = "localhost";
 $username = "root";
 $password = "";
 $dbname = "sicalakanpost";
 
-# seting koneksi webservices #
-$xrsid = "1234567";  # ID Rumah Sakit #
-$xpass = md5("12345"); # Password #
-$bulan = 1;
+# setting koneksi webservices #
+$xrsid = "";  # ID / Username Rumah Sakit #
+$bulan = 12;
 $tahun = 2025;
-$strURLSicalakan = "localhost/sicalakanapi/api/10besarranap";
-
+$strURLSicalakan = "https://sicalakan.gleor.id/api/10besarranap";
 
 
 $conn = mysqli_connect($servername, $username, $password, $dbname);
 if (!$conn) {
 	die("Connection failed: " . mysqli_connect_error());
 }
+
+# ambil secret key dari database lokal
+$sqlkey = "SELECT secretkey FROM user WHERE xrsid = '$xrsid'";
+$reskey = mysqli_query($conn, $sqlkey);
+$rowkey = mysqli_fetch_assoc($reskey);
+$secretkey = $rowkey['secretkey'];
 
 $sql = "SELECT a.* FROM `tbl10besarranapdetail` as a join `tbl10besarranapheader` as b on a.tbl10besarranapheaderid = b.id where b.bulan =".$bulan." and b.tahun=".$tahun;
 
@@ -41,11 +45,14 @@ if (mysqli_num_rows($result) > 0) {
 	}
 	$xmlStr .="</xml>\n";
 
+	# generate signature HMAC
+	$signature = hash_hmac('sha256', $xmlStr, $secretkey);
+
 	$curl = curl_init(); 
 	curl_setopt($curl, CURLOPT_URL, $strURLSicalakan);  
 	curl_setopt($curl, CURLOPT_HTTPHEADER, Array(
 		"X-Rs-Id: $xrsid",
-		"X-Pass:$xpass",
+		"X-Signature: $signature",
 		"Content-Type:application/xml; charset=ISO-8859-1")
 	); 
 	curl_setopt($curl, CURLOPT_NOBODY, false);
