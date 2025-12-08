@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 04, 2025 at 04:29 PM
+-- Generation Time: Dec 08, 2025 at 04:28 PM
 -- Server version: 10.1.38-MariaDB
 -- PHP Version: 5.6.40
 
@@ -36,22 +36,6 @@ CREATE TABLE `tbl10besarrajaldetail` (
   `totalkunjungan` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
---
--- Dumping data for table `tbl10besarrajaldetail`
---
-
-INSERT INTO `tbl10besarrajaldetail` (`tbl10besarrajalheaderid`, `diagnosa`, `kasusbarulk`, `kasusbarupr`, `totalkunjungan`) VALUES
-(1, 'A00.0', 50, 40, 200),
-(1, 'A00.1', 49, 39, 190),
-(1, 'A00.9', 48, 38, 185),
-(1, 'A01.0', 47, 37, 180),
-(1, 'A01.1', 46, 36, 175),
-(1, 'A01.2', 45, 35, 170),
-(1, 'A01.3', 40, 30, 160),
-(1, 'A01.4', 35, 30, 155),
-(1, 'A02.0', 34, 29, 150),
-(1, 'A02.1', 30, 25, 145);
-
 -- --------------------------------------------------------
 
 --
@@ -63,13 +47,6 @@ CREATE TABLE `tbl10besarrajalheader` (
   `bulan` varchar(2) NOT NULL,
   `tahun` int(4) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
-
---
--- Dumping data for table `tbl10besarrajalheader`
---
-
-INSERT INTO `tbl10besarrajalheader` (`id`, `bulan`, `tahun`) VALUES
-(1, '1', 2025);
 
 -- --------------------------------------------------------
 
@@ -86,22 +63,6 @@ CREATE TABLE `tbl10besarranapdetail` (
   `matipr` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
---
--- Dumping data for table `tbl10besarranapdetail`
---
-
-INSERT INTO `tbl10besarranapdetail` (`tbl10besarranapheaderid`, `diagnosa`, `hiduplk`, `hiduppr`, `matilk`, `matipr`) VALUES
-(1, 'A00.0', 30, 25, 20, 15),
-(1, 'A00.1', 29, 24, 19, 14),
-(1, 'A00.9', 28, 23, 18, 13),
-(1, 'A01.0', 27, 22, 17, 12),
-(1, 'A01.1', 26, 21, 16, 15),
-(1, 'A01.2', 25, 20, 15, 14),
-(1, 'A01.3', 24, 19, 14, 13),
-(1, 'A01.4', 23, 18, 13, 12),
-(1, 'A02.0', 22, 17, 12, 11),
-(1, 'A02.1', 21, 16, 11, 10);
-
 -- --------------------------------------------------------
 
 --
@@ -113,13 +74,6 @@ CREATE TABLE `tbl10besarranapheader` (
   `bulan` varchar(2) NOT NULL,
   `tahun` varchar(4) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
-
---
--- Dumping data for table `tbl10besarranapheader`
---
-
-INSERT INTO `tbl10besarranapheader` (`id`, `bulan`, `tahun`) VALUES
-(1, '1', '2025');
 
 -- --------------------------------------------------------
 
@@ -150,28 +104,6 @@ CREATE TABLE `tblkecelakaandetail` (
   `statusrawat` tinyint(4) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
---
--- Dumping data for table `tblkecelakaandetail`
---
-
-INSERT INTO `tblkecelakaandetail` (`tblkecelakaanheaderid`, `statuspasien`, `mr`, `nik`, `nama`, `umur`, `jk`, `alamat`, `tglmsk`, `tglklr`, `los`, `disposisi`, `lokasikecelakaan`, `lokasikecelakaandetail`, `diagutama`, `diagskndr1`, `diagskndr2`, `diagskndr3`, `sbbluar`, `statusrawat`) VALUES
-(21, 1, '12345', '', 'Charles', 0, 'M', 'Cimahi', '0000-00-00', '0000-00-00', 0, 1, 1, NULL, NULL, NULL, NULL, NULL, 'V28.4', 0),
-(21, 1, '12345', '', 'Charlesa', 0, 'M', 'Cimahi', '0000-00-00', '0000-00-00', 0, 1, 1, NULL, NULL, NULL, NULL, NULL, 'V28.5', 0),
-(21, 1, '12345', '', 'Charles', 0, 'M', 'Cimahi', '0000-00-00', '0000-00-00', 0, 1, 1, NULL, NULL, NULL, NULL, NULL, 'V28.4', 0),
-(21, 1, '12345', '', 'Charlesa', 0, 'M', 'Cimahi', '0000-00-00', '0000-00-00', 0, 1, 1, NULL, NULL, NULL, NULL, NULL, 'V28.5', 0),
-(20, 1, '12345', '', 'Charles', 0, 'M', 'Cimahi', '0000-00-00', '0000-00-00', 0, 1, 1, NULL, 'S60.9', NULL, NULL, NULL, 'V28.4', 0),
-(20, 1, '12345', '', 'Charlesa', 0, 'M', 'Cimahi', '0000-00-00', '0000-00-00', 0, 1, 1, NULL, 'S60.9', 'S60.9', NULL, NULL, 'V28.5', 0),
-(20, 1, '12345', '', 'Charles', 0, 'M', 'Cimahi', '0000-00-00', '0000-00-00', 0, 1, 1, NULL, 'S60.9', NULL, NULL, NULL, 'V28.4', 0),
-(20, 1, '12345', '', 'Charlesa', 0, 'M', 'Cimahi', '0000-00-00', '0000-00-00', 0, 1, 1, NULL, NULL, NULL, NULL, NULL, 'V28.5', 0),
-(22, 1, '12345', '', 'Charles', 0, 'M', 'Cimahi', '0000-00-00', '0000-00-00', 0, 1, 1, NULL, 'S60.9', NULL, NULL, NULL, 'V28.4', 0),
-(22, 1, '12345', '', 'Charlesa', 0, 'M', 'Cimahi', '0000-00-00', '0000-00-00', 0, 1, 1, NULL, 'S60.9', 'S60.9', NULL, NULL, 'V28.5', 0),
-(22, 1, '12345', '', 'Charles', 0, 'M', 'Cimahi', '0000-00-00', '0000-00-00', 0, 1, 1, NULL, 'S60.9', NULL, NULL, NULL, 'V28.4', 0),
-(22, 1, '12345', '', 'Charlesa', 0, 'M', 'Cimahi', '0000-00-00', '0000-00-00', 0, 1, 1, NULL, NULL, NULL, NULL, NULL, 'V28.5', 0),
-(23, 1, '12345', '', 'Charles', 0, 'M', 'Cimahi', '0000-00-00', '0000-00-00', 0, 1, 1, 'lapangan gasibu', 'S60.9', NULL, NULL, NULL, 'V28.4', 0),
-(23, 1, '12345', '', 'Charlesa', 0, 'M', 'Cimahi', '0000-00-00', '0000-00-00', 0, 1, 1, 'lapangan gasibu', 'S60.9', 'S60.9', NULL, NULL, 'V28.5', 0),
-(23, 1, '12345', '', 'Charles', 0, 'M', 'Cimahi', '0000-00-00', '0000-00-00', 0, 1, 1, 'lapangan gasibu', 'S60.9', NULL, NULL, NULL, 'V28.4', 0),
-(23, 1, '12345', '', 'Charlesa', 0, 'M', 'Cimahi', '0000-00-00', '0000-00-00', 0, 1, 1, 'lapangan gasibu', NULL, NULL, NULL, NULL, 'V28.5', 0);
-
 -- --------------------------------------------------------
 
 --
@@ -184,15 +116,16 @@ CREATE TABLE `tblkecelakaanheader` (
   `tahun` varchar(4) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
+-- --------------------------------------------------------
+
 --
--- Dumping data for table `tblkecelakaanheader`
+-- Table structure for table `user`
 --
 
-INSERT INTO `tblkecelakaanheader` (`id`, `bulan`, `tahun`) VALUES
-(20, '1', '2019'),
-(21, '2', '2018'),
-(22, '3', '2018'),
-(23, '12', '2025');
+CREATE TABLE `user` (
+  `xrsid` varchar(10) DEFAULT NULL,
+  `secretkey` varchar(32) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Indexes for dumped tables
@@ -224,19 +157,19 @@ ALTER TABLE `tblkecelakaanheader`
 -- AUTO_INCREMENT for table `tbl10besarrajalheader`
 --
 ALTER TABLE `tbl10besarrajalheader`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl10besarranapheader`
 --
 ALTER TABLE `tbl10besarranapheader`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tblkecelakaanheader`
 --
 ALTER TABLE `tblkecelakaanheader`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
